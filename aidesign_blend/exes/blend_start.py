@@ -1,21 +1,16 @@
-""""blend start" command executable."""
+""" "blend start" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import datetime
 import sys
 import traceback
 import typing
-
 from os import path as ospath
 
-from aidesign_blend.libs import blenders
-from aidesign_blend.libs import defaults
-from aidesign_blend.libs import utils
+from aidesign_blend.libs import blenders, defaults, utils
 
 # Aliases
 
@@ -39,10 +34,7 @@ _TimedInput = utils.TimedInput
 brief_usage = "blend start"
 """Brief usage."""
 
-usage = str(
-    f"Usage: {brief_usage}\n"
-    f"Help: gan help"
-)
+usage = str(f"Usage: {brief_usage}\nHelp: gan help")
 """Usage."""
 
 timeout = float(30)
@@ -50,7 +42,7 @@ timeout = float(30)
 
 # Nominal info strings
 
-info = fr"""
+info = rf"""
 
 "{brief_usage}":
 {{}}
@@ -64,71 +56,47 @@ Do you want to continue? [ Y (Yes) | n (no) ]: < default: Yes, timeout: {timeout
 # -
 # Error info strings
 
-will_start_session_info = str(
-    f"Will start a session\n"
-    f"---- The following will be logged to: {{}} ----"
-)
+will_start_session_info = str("Will start a session\n---- The following will be logged to: {} ----")
 """Info to display when the session starts."""
 
-completed_session_info = str(
-    f"---- The above has been logged to: {{}} ----\n"
-    f"Completed the session"
-)
+completed_session_info = str("---- The above has been logged to: {} ----\nCompleted the session")
 """Info to display when the session completes."""
 
 aborted_session_info = "Aborted the session"
 """Info to display when the user aborts the session."""
 
-too_many_args_info = str(
-    f"\"{brief_usage}\" gets too many arguments\n"
-    f"Expects 0 arguments; Gets {{}} arguments\n"
-    f"{usage}"
-)
+too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 0 arguments; Gets {{}} arguments\n{usage}')
 """Info to display when getting too many arguments."""
 
 none_frags_info = str(
-    f"\"{brief_usage}\" finds that the frags_path selection is None\n"
-    f"Please select the frags with the \"blend frags <path-to-frags>\" command\n"
+    f'"{brief_usage}" finds that the frags_path selection is None\n'
+    f'Please select the frags with the "blend frags <path-to-frags>" command\n'
     f"{usage}"
 )
 """Info to display when the frags selection is None."""
 
 none_proj_info = str(
-    f"\"{brief_usage}\" finds that the project_path selection is None\n"
-    f"Please select a project with the \"blend project <path-to-project>\" command\n"
+    f'"{brief_usage}" finds that the project_path selection is None\n'
+    f'Please select a project with the "blend project <path-to-project>" command\n'
     f"{usage}"
 )
 """Info to display when the project selection is None."""
 
-stopped_session_info = str(
-    f"---- The above has been logged to: {{}} ----\n"
-    f"Stopped the session"
-)
+stopped_session_info = str("---- The above has been logged to: {} ----\nStopped the session")
 """Info to display when the session stops from an exception."""
 
 # End of error info strings
 # Session info strings
 
-session_header_info = str(
-    f"AIDesign-Blend session\n"
-    f"Project path: {{}}\n"
-    f"Frags path: {{}}\n"
-    f"-"
-)
+session_header_info = str("AIDesign-Blend session\nProject path: {}\nFrags path: {}\n-")
 """Session header info."""
 
 session_stop_trailer_info = str(
-    f"-\n"
-    f"Execution stopped after: {{}} (days, hours: minutes: seconds)\n"
-    f"End of AIDesign-Blend session (stopped)"
+    "-\nExecution stopped after: {} (days, hours: minutes: seconds)\nEnd of AIDesign-Blend session (stopped)"
 )
 """Session trailer info to display after execution stops."""
 
-session_comp_trailer_info = str(
-    f"-\n"
-    f"Execution time: {{}} (days, hours: minutes: seconds)\n"
-    f"End of AIDesign-Blend session"
-)
+session_comp_trailer_info = str("-\nExecution time: {} (days, hours: minutes: seconds)\nEnd of AIDesign-Blend session")
 """Session trailer info to display after execution completes."""
 
 # -
@@ -144,6 +112,7 @@ log_loc = None
 
 
 def _start_session():
+    """Start the session."""
     global frags_path
     global proj_path
     global log_loc
@@ -175,6 +144,7 @@ def _start_session():
 
 
 def _append_status_to_lines(status, lines, tab_width1, tab_width2):
+    """Append the status to lines."""
     status: dict = status
     lines: list = lines
     tab_width1 = int(tab_width1)

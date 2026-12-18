@@ -1,25 +1,19 @@
 """Blenders."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import datetime
-import numpy
 import os
 import pathlib
 import random
 import typing
-
 from os import path as ospath
+
+import numpy
 from PIL import Image as pil_image
 
-from aidesign_blend.libs import configs
-from aidesign_blend.libs import contexts
-from aidesign_blend.libs import defaults
-from aidesign_blend.libs import grads
-from aidesign_blend.libs import utils
+from aidesign_blend.libs import configs, contexts, defaults, grads, utils
 
 # Aliases
 
@@ -58,7 +52,7 @@ class Blender:
     """Blender."""
 
     def __init__(self, frags_path, proj_path, logs, debug_level=0):
-        """Inits self with the given args."""
+        """Initialize the instance with the given arguments."""
         self._frags_path = frags_path
         """Fragments path"""
         self._proj_path = proj_path
@@ -94,6 +88,7 @@ class Blender:
         self.logstr(line, debug_level)
 
     def _read_config(self):
+        """Read the configuration."""
         config_loc = _join(self._proj_path, _BlendersConfig.default_name)
         self.logln(f"Blenders config location: {config_loc}", 1)
         self._config = _BlendersConfig.load(config_loc)
@@ -133,6 +128,7 @@ class Blender:
         return coefs, exps
 
     def _parse_config(self):
+        """Parse the configuration."""
         c = self._context
 
         self._config = _BlendersConfig.verify(self._config)
@@ -144,12 +140,12 @@ class Blender:
 
         if manual_seed is not None:
             manual_seed = int(manual_seed)
-            manual_seed = manual_seed % (2 ** 32 - 1)
+            manual_seed = manual_seed % (2**32 - 1)
 
         if manual_seed is None:
             _seed(None)
             rand_mode = "Auto"
-            rand_seed = _randint(0, 2 ** 32 - 1)
+            rand_seed = _randint(0, 2**32 - 1)
         else:
             rand_mode = "Manual"
             rand_seed = manual_seed
@@ -284,13 +280,14 @@ class Blender:
 
         c.custom_grad_enabled = custom_grad_enabled
         c.grad_func = grad_func
-        self.logln(f"Gradient function ({grad_name}): \" {grad_func.fnstr()} \"", 1)
+        self.logln(f'Gradient function ({grad_name}): " {grad_func.fnstr()} "', 1)
 
         # End
 
         self.logln("Completed parsing blenders config", 1)
 
     def _tweak_pil_safety(self):
+        """Adjust the PIL safety."""
         max_width = 65535
         max_height = 65535
         max_pixels = max_width * max_height
@@ -298,6 +295,7 @@ class Blender:
         self.logln(f"Tweaked PIL safety max pixels:  Width: {max_width}  Height: {max_height}  Total: {max_pixels}", 1)
 
     def _read_frags_path(self, frags_path):
+        """Read the fragments path."""
         frag_names = _listdir(frags_path)
         frag_names.sort()
         self.logln(f"frag_names: {frag_names}", 102)
@@ -330,6 +328,7 @@ class Blender:
         return frag_locs
 
     def _prep_frags(self):
+        """Prepare the fragments."""
         c = self._context
 
         frags_path = self._frags_path
@@ -354,21 +353,18 @@ class Blender:
         self.logln("Prepared fragment locations")
 
     def _make_2d_matrix(self, y_size, x_size):
-        matrix = [
-            [
-                None
-                for _ in range(x_size)
-            ]
-            for _ in range(y_size)
-        ]
+        """Make the two-dimensional matrix."""
+        matrix = [[None for _ in range(x_size)] for _ in range(y_size)]
 
         return matrix
 
     def _make_numpy_2d_matrix(self, x_size, y_size):
+        """Make the numpy two-dimensional matrix."""
         matrix = _np_ndarray((x_size, y_size), dtype=_npsingle)
         return matrix
 
     def _grad_prog(self, index, count):
+        """Grad the progress."""
         index = int(index)
         count = int(count)
         c = self._context
@@ -383,6 +379,7 @@ class Blender:
         return prog
 
     def _gen_rand_frag_indices(self):
+        """Generate the random frag indices."""
         c = self._context
 
         idxs = [idx for idx in range(c.frag_count)]
@@ -392,6 +389,7 @@ class Blender:
         return result
 
     def _prep_matrices(self):
+        """Prepare the matrices."""
         c = self._context
 
         # Make index matrix
@@ -520,10 +518,10 @@ class Blender:
                 x_remain = self._grad_prog(last_ix - ix, width)
                 y_remain = self._grad_prog(last_iy - iy, height)
 
-                ul_prog = (x_prog ** 2 + y_prog ** 2) ** 0.5
-                ur_prog = (x_remain ** 2 + y_prog ** 2) ** 0.5
-                ll_prog = (x_prog ** 2 + y_remain ** 2) ** 0.5
-                lr_prog = (x_remain ** 2 + y_remain ** 2) ** 0.5
+                ul_prog = (x_prog**2 + y_prog**2) ** 0.5
+                ur_prog = (x_remain**2 + y_prog**2) ** 0.5
+                ll_prog = (x_prog**2 + y_remain**2) ** 0.5
+                lr_prog = (x_remain**2 + y_remain**2) ** 0.5
 
                 max_prog = 1
                 ul_remain = max_prog - ul_prog
@@ -552,17 +550,7 @@ class Blender:
             # end for
         # end for
 
-        info = str(
-            f"Blend matrices:\n"
-            f"  ulbm:\n"
-            f"{ulbm}\n"
-            f"  urbm:\n"
-            f"{urbm}\n"
-            f"  llbm:\n"
-            f"{llbm}\n"
-            f"  lrbm:\n"
-            f"{lrbm}\n"
-        )
+        info = str(f"Blend matrices:\n  ulbm:\n{ulbm}\n  urbm:\n{urbm}\n  llbm:\n{llbm}\n  lrbm:\n{lrbm}\n")
 
         self.logstr(info, 103)
 
@@ -584,10 +572,12 @@ class Blender:
         self.logln(f"Blend matrices:  Width: {width}  Height: {height}", 1)
 
     def _make_numpy_3d_matrix(self, x_size, y_size, z_size):
+        """Make the numpy three-dimensional matrix."""
         matrix = _np_ndarray((x_size, y_size, z_size), dtype=_npsingle)
         return matrix
 
     def _prep_canvas(self):
+        """Prepare the canvas."""
         c = self._context
 
         width = c.bm_width * (c.x_frag_count - 1)
@@ -601,6 +591,7 @@ class Blender:
         self.logln(f"Prepared the canvas:  Width: {width}  Height: {height}", 1)
 
     def _prep_frags_grid(self):
+        """Prepare the fragments grid."""
         c = self._context
 
         if c.save_frags_grid:
@@ -608,17 +599,11 @@ class Blender:
             height = c.frags_grid_pad + c.y_frag_count * (c.frag_height + c.frags_grid_pad)
             frags_grid = self._make_numpy_3d_matrix(width, height, 3)
 
-            info = str(
-                f"width: {width}\n"
-                f"height: {height}\n"
-            )
+            info = str(f"width: {width}\nheight: {height}\n")
 
             self.logstr(info, 101)
 
-            info = str(
-                f"frags_grid:\n"
-                f"{frags_grid}\n"
-            )
+            info = str(f"frags_grid:\n{frags_grid}\n")
 
             self.logstr(info, 104)
             c.frags_grid_width = width
@@ -628,6 +613,7 @@ class Blender:
         # end if
 
     def _blend_block(self, block_y, block_x):
+        """Blend the block."""
         c = self._context
 
         canvas_x1 = block_x * c.bm_width
@@ -735,17 +721,7 @@ class Blender:
         lrnp = _nptranspose(lrnp, axis_order)
         self.logln(f"Transposed the UL, UR, LL, LR images with axis order: {axis_order}", 103)
 
-        info = str(
-            f"Image NumPy arrays:\n"
-            f"  ulnp:\n"
-            f"{ulnp}\n"
-            f"  urnp:\n"
-            f"{urnp}\n"
-            f"  llnp:\n"
-            f"{llnp}\n"
-            f"  lrnp:\n"
-            f"{lrnp}\n"
-        )
+        info = str(f"Image NumPy arrays:\n  ulnp:\n{ulnp}\n  urnp:\n{urnp}\n  llnp:\n{llnp}\n  lrnp:\n{lrnp}\n")
 
         self.logstr(info, 105)
 
@@ -759,47 +735,45 @@ class Blender:
 
         self.logstr(info, 103)
 
-        block_r = _npmultiply(c.ulbm, ulnp[:, :, 0]) + \
-            _npmultiply(c.urbm, urnp[:, :, 0]) + \
-            _npmultiply(c.llbm, llnp[:, :, 0]) + \
-            _npmultiply(c.lrbm, lrnp[:, :, 0])
+        block_r = (
+            _npmultiply(c.ulbm, ulnp[:, :, 0])
+            + _npmultiply(c.urbm, urnp[:, :, 0])
+            + _npmultiply(c.llbm, llnp[:, :, 0])
+            + _npmultiply(c.lrbm, lrnp[:, :, 0])
+        )
 
-        block_g = _npmultiply(c.ulbm, ulnp[:, :, 1]) + \
-            _npmultiply(c.urbm, urnp[:, :, 1]) + \
-            _npmultiply(c.llbm, llnp[:, :, 1]) + \
-            _npmultiply(c.lrbm, lrnp[:, :, 1])
+        block_g = (
+            _npmultiply(c.ulbm, ulnp[:, :, 1])
+            + _npmultiply(c.urbm, urnp[:, :, 1])
+            + _npmultiply(c.llbm, llnp[:, :, 1])
+            + _npmultiply(c.lrbm, lrnp[:, :, 1])
+        )
 
-        block_b = _npmultiply(c.ulbm, ulnp[:, :, 2]) + \
-            _npmultiply(c.urbm, urnp[:, :, 2]) + \
-            _npmultiply(c.llbm, llnp[:, :, 2]) + \
-            _npmultiply(c.lrbm, lrnp[:, :, 2])
+        block_b = (
+            _npmultiply(c.ulbm, ulnp[:, :, 2])
+            + _npmultiply(c.urbm, urnp[:, :, 2])
+            + _npmultiply(c.llbm, llnp[:, :, 2])
+            + _npmultiply(c.lrbm, lrnp[:, :, 2])
+        )
 
         _npclip(block_r, 0, 255, block_r)
         _npclip(block_g, 0, 255, block_g)
         _npclip(block_b, 0, 255, block_b)
 
         info = str(
-            f"Image block RGB channels:\n"
-            f"  block_r: \n"
-            f"{block_r}\n"
-            f"  block_g: \n"
-            f"{block_g}\n"
-            f"  block_b: \n"
-            f"{block_b}\n"
+            f"Image block RGB channels:\n  block_r: \n{block_r}\n  block_g: \n{block_g}\n  block_b: \n{block_b}\n"
         )
 
         self.logstr(info, 104)
-        c.canvas[canvas_x1: canvas_x2, canvas_y1: canvas_y2, 0] = block_r
-        c.canvas[canvas_x1: canvas_x2, canvas_y1: canvas_y2, 1] = block_g
-        c.canvas[canvas_x1: canvas_x2, canvas_y1: canvas_y2, 2] = block_b
+        c.canvas[canvas_x1:canvas_x2, canvas_y1:canvas_y2, 0] = block_r
+        c.canvas[canvas_x1:canvas_x2, canvas_y1:canvas_y2, 1] = block_g
+        c.canvas[canvas_x1:canvas_x2, canvas_y1:canvas_y2, 2] = block_b
 
     def _blend_blocks(self):
+        """Blend the blocks."""
         c = self._context
 
-        info = str(
-            "Started blending blocks\n"
-            "-"
-        )
+        info = str("Started blending blocks\n-")
 
         self.logln(info, 1)
         block_total = (c.y_frag_count - 1) * (c.x_frag_count - 1)
@@ -809,10 +783,7 @@ class Blender:
             for ix in range(c.x_frag_count - 1):
                 self._blend_block(iy, ix)
 
-                needs_log = \
-                    cur_block + 1 == 1 or \
-                    (cur_block + 1) % 180 == 0 or \
-                    cur_block + 1 == block_total
+                needs_log = cur_block + 1 == 1 or (cur_block + 1) % 180 == 0 or cur_block + 1 == block_total
 
                 if needs_log:
                     self.logln(f"Blended block {cur_block + 1} / {block_total}", 1)
@@ -823,14 +794,12 @@ class Blender:
 
         self.logln(f"Canvas: {c.canvas}", 104)
 
-        info = str(
-            "-\n"
-            "Completed blending blocks"
-        )
+        info = str("-\nCompleted blending blocks")
 
         self.logln(info, 1)
 
     def _save_blended_blocks(self):
+        """Save the blended blocks."""
         c = self._context
 
         axis_order = [1, 0, 2]
@@ -842,8 +811,7 @@ class Blender:
         now = _now()
 
         timestamp = str(
-            f"{now.year:04}{now.month:02}{now.day:02}-{now.hour:02}{now.minute:02}{now.second:02}-"
-            f"{now.microsecond:06}"
+            f"{now.year:04}{now.month:02}{now.day:02}-{now.hour:02}{now.minute:02}{now.second:02}-{now.microsecond:06}"
         )
 
         name = f"Blended-From-{c.frags_name}-Time-{timestamp}.jpg"
@@ -852,6 +820,7 @@ class Blender:
         self.logln(f"Saved blended blocks at: {loc}", 1)
 
     def _render_frags_grid_block(self, block_y, block_x):
+        """Render the fragments grid block."""
         c = self._context
 
         index = c.index_matrix[block_y][block_x]
@@ -883,10 +852,7 @@ class Blender:
         image_np = _nptranspose(image_np, axis_order)
         self.logln(f"Transposed the image with axis order: {axis_order}", 103)
 
-        info = str(
-            f"image_np:\n"
-            f"{image_np}\n"
-        )
+        info = str(f"image_np:\n{image_np}\n")
 
         self.logstr(info, 105)
         self.logln(f"image_np shape: {image_np.shape}", 103)
@@ -896,16 +862,14 @@ class Blender:
         x2 = x1 + c.frag_width
         y2 = y1 + c.frag_height
 
-        c.frags_grid[x1: x2, y1: y2] = image_np
+        c.frags_grid[x1:x2, y1:y2] = image_np
 
     def _render_frags_grid(self):
+        """Render the fragments grid."""
         c = self._context
 
         if c.save_frags_grid:
-            info = str(
-                "Started rendering fragments grid\n"
-                "-"
-            )
+            info = str("Started rendering fragments grid\n-")
 
             self.logln(info, 1)
             frags_grid: _np_ndarray = c.frags_grid
@@ -925,10 +889,7 @@ class Blender:
                 for ix in range(c.x_frag_count):
                     self._render_frags_grid_block(iy, ix)
 
-                    needs_log = \
-                        cur_block + 1 == 1 or \
-                        (cur_block + 1) % 360 == 0 or \
-                        cur_block + 1 == block_total
+                    needs_log = cur_block + 1 == 1 or (cur_block + 1) % 360 == 0 or cur_block + 1 == block_total
 
                     if needs_log:
                         self.logln(f"Rendered fragments grid block: {cur_block + 1} / {block_total}", 1)
@@ -939,15 +900,13 @@ class Blender:
 
             self.logln(f"Fragments grid: {frags_grid}", 104)
 
-            info = str(
-                "-\n"
-                "Completed rendering fragments grid"
-            )
+            info = str("-\nCompleted rendering fragments grid")
 
             self.logln(info, 1)
         # end if
 
     def _save_frags_grid(self):
+        """Save the fragments grid."""
         c = self._context
 
         if c.save_frags_grid:
@@ -971,13 +930,11 @@ class Blender:
         # end if
 
     def _record_frag_locs(self):
+        """Record the frag locs."""
         c = self._context
 
         if c.save_frag_locs:
-            info = str(
-                "Started recording fragment locations\n"
-                "-"
-            )
+            info = str("Started recording fragment locations\n-")
 
             self.logln(info, 1)
             block_total = c.y_frag_count * c.x_frag_count
@@ -996,18 +953,15 @@ class Blender:
                         f"- Fragment\n"
                         f"\n"
                         f"(X, Y): ({ix}, {iy})\n"
-                        f"Image: \"{repr(loc)[1: -1]}\"\n"
-                        f"Flip: \"{repr(flip)[1: -1]}\"\n"
+                        f'Image: "{repr(loc)[1:-1]}"\n'
+                        f'Flip: "{repr(flip)[1:-1]}"\n'
                         f"\n"
                         f"- End of fragment\n"
                     )
 
                     frag_loc_row.append(block)
 
-                    needs_log = \
-                        cur_block + 1 == 1 or \
-                        (cur_block + 1) % 720 == 0 or \
-                        cur_block + 1 == block_total
+                    needs_log = cur_block + 1 == 1 or (cur_block + 1) % 720 == 0 or cur_block + 1 == block_total
 
                     if needs_log:
                         self.logln(f"Recorded fragment locations block: {cur_block + 1} / {block_total}", 1)
@@ -1028,15 +982,13 @@ class Blender:
 
             self.logln(f"Fragment locations: {c.frag_locs_text}", 103)
 
-            info = str(
-                "-\n"
-                "Completed recording fragment locations"
-            )
+            info = str("-\nCompleted recording fragment locations")
 
             self.logln(info, 1)
         # end if
 
     def _save_frag_locs(self):
+        """Save the frag locs."""
         c = self._context
 
         if c.save_frag_locs:
@@ -1055,10 +1007,7 @@ class Blender:
 
     def prep(self):
         """Prepares for blending."""
-        info = str(
-            "Blender started preparation\n"
-            "-"
-        )
+        info = str("Blender started preparation\n-")
 
         self.logln(info)
         self._read_config()
@@ -1069,10 +1018,7 @@ class Blender:
         self._prep_canvas()
         self._prep_frags_grid()
 
-        info = str(
-            "-\n"
-            "Blender completed preparation"
-        )
+        info = str("-\nBlender completed preparation")
 
         self.logln(info)
 
@@ -1081,10 +1027,7 @@ class Blender:
 
         Blends the frags in self.frags_path into a large picture in self.project_path.
         """
-        info = str(
-            "Started blending\n"
-            "-"
-        )
+        info = str("Started blending\n-")
 
         self.logln(info)
         self._blend_blocks()
@@ -1094,9 +1037,6 @@ class Blender:
         self._record_frag_locs()
         self._save_frag_locs()
 
-        info = str(
-            "-\n"
-            "Completed blending"
-        )
+        info = str("-\nCompleted blending")
 
         self.logln(info)

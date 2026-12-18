@@ -1,18 +1,14 @@
-""""blend project" command executable."""
+""" "blend project" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import pathlib
 import sys
-
 from os import path as ospath
 
-from aidesign_blend.libs import defaults
-from aidesign_blend.libs import utils
+from aidesign_blend.libs import defaults, utils
 
 # Aliases
 
@@ -33,46 +29,30 @@ _stderr = sys.stderr
 brief_usage = "blend project <path-to-project>"
 """Brief usage."""
 
-usage = str(
-    f"Usage: {brief_usage}\n"
-    f"Help: blend help"
-)
+usage = str(f"Usage: {brief_usage}\nHelp: blend help")
 """Usage."""
 
 # Nominal info strings
 
-info = str(
-    f"Selected the project at: {{}}\n"
-    f"Applied the selection to \"blend start\""
-)
+info = str('Selected the project at: {}\nApplied the selection to "blend start"')
 """Primary info to display."""
 
 # -
 # Error info strings
 
-too_few_args_info = str(
-    f"\"{brief_usage}\" gets too few arguments\n"
-    f"Expects 1 arguments; Gets {{}} arguments\n"
-    f"{usage}"
-)
+too_few_args_info = str(f'"{brief_usage}" gets too few arguments\nExpects 1 arguments; Gets {{}} arguments\n{usage}')
 """Info to display when getting too few arguments."""
 
-too_many_args_info = str(
-    f"\"{brief_usage}\" gets too many arguments\n"
-    f"Expects 1 arguments; Gets {{}} arguments\n"
-    f"{usage}"
-)
+too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 1 arguments; Gets {{}} arguments\n{usage}')
 """Info to display when getting too many arguments."""
 
 proj_does_not_exist_info = str(
-    f"\"{brief_usage}\" cannot find the project\n"
-    f"Please check if the project is present at: {{}}\n"
-    f"{usage}"
+    f'"{brief_usage}" cannot find the project\nPlease check if the project is present at: {{}}\n{usage}'
 )
 """Info to display when the selected project does not exist."""
 
 proj_is_not_dir_info = str(
-    f"\"{brief_usage}\" finds that the project is not a directory\n"
+    f'"{brief_usage}" finds that the project is not a directory\n'
     f"Please check if the project appears as a directory at: {{}}\n"
     f"{usage}"
 )

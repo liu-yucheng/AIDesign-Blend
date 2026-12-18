@@ -1,9 +1,7 @@
 """Gradient functions."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 from aidesign_blend.libs import utils
 
@@ -11,6 +9,7 @@ _clamp = utils.clamp_float
 
 
 class GradFunc:
+    """Represent a gradient function."""
 
     @classmethod
     def clamp(cls, inval, bound1, bound2):
@@ -30,7 +29,7 @@ class GradFunc:
         return result
 
     def __init__(self):
-        """Inits self with the defaults."""
+        """Initialize the instance with the default values."""
         self.eps = 1e-5
         """Epsilon. A dummy value of (1 / +inf) to avoid NaNs in computation."""
         self.inval_bound1 = float(self.eps)
@@ -104,13 +103,15 @@ class LU(GradFunc):
     """
 
     def __init__(self):
-        """Inits self with the defaults."""
+        """Initialize the instance with the default values."""
         super().__init__()
 
     def __call__(self, inval):
+        """Call the object as a function."""
         return super().__call__(inval)
 
     def fnstr(self):
+        """Return the function string."""
         return super().fnstr()
 
 
@@ -121,7 +122,7 @@ class Poly1V(GradFunc):
     """
 
     def __init__(self, coefs, exps):
-        """Inits self with the given args.
+        """Initialize the instance with the given arguments.
 
         Args:
             coefs: the coefficients
@@ -146,13 +147,8 @@ class Poly1V(GradFunc):
 
         if coefs_len != exps_len:
             err_info = str(
-                "Arguments coefs and exps need to have the same length\n"
-                "  coefs' length: {}\n"
-                "  exps' length: {}"
-            ).format(
-                coefs_len,
-                exps_len
-            )
+                "Arguments coefs and exps need to have the same length\n  coefs' length: {}\n  exps' length: {}"
+            ).format(coefs_len, exps_len)
             raise ValueError(err_info)
         # end if
 
@@ -183,7 +179,7 @@ class Poly1V(GradFunc):
             coef = self.coefs[idx]
             exp = self.exps[idx]
 
-            term_val = coef * (inval ** exp)
+            term_val = coef * (inval**exp)
             outval += term_val
         # end for
 

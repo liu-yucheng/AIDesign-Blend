@@ -1,15 +1,12 @@
-""""blend reset" command executable."""
+""" "blend reset" command executable."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import sys
 
-from aidesign_blend.libs import defaults
-from aidesign_blend.libs import utils
+from aidesign_blend.libs import defaults, utils
 
 # Aliases
 
@@ -25,10 +22,7 @@ _stderr = sys.stderr
 brief_usage = "blend reset"
 """Brief usage."""
 
-usage = str(
-    f"Usage: {brief_usage}\n"
-    f"Help: gan help"
-)
+usage = str(f"Usage: {brief_usage}\nHelp: gan help")
 """Usage."""
 
 # Nominal info strings
@@ -39,11 +33,7 @@ info = "Completed resetting the app data at: {}"
 # -
 # Error info strings
 
-too_many_args_info = str(
-    f"\"{brief_usage}\" gets too many arguments\n"
-    f"Expects 0 arguments; Gets {{}} arguments\n"
-    f"{usage}"
-)
+too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 0 arguments; Gets {{}} arguments\n{usage}')
 """Info to display when getting too many arguments."""
 
 # -

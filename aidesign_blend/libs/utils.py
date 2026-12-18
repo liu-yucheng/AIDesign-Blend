@@ -1,26 +1,24 @@
 """Utilities."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 # TimedInput imports
 import asyncio
-import sys
-import threading
-
-# dotdict imports
-from collections import abc
 
 # jsonrw imports
 import json
 
+# randbool imports
+import random
+import sys
+import threading
+
 # batchlog imports
 import typing
 
-# randbool imports
-import random
+# dotdict imports
+from collections import abc
 
 # textrw imports
 # import typing
@@ -66,10 +64,10 @@ class TimedInput:
     # GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
 
     def __init__(self):
-        """Inits self with the given args."""
+        """Initialize the instance with the given arguments."""
         self._input_str = None
 
-        subproc_code = fr"""
+        subproc_code = r"""
 
 input_str = input()
 print(input_str)
@@ -82,6 +80,7 @@ print(input_str)
         self._subproc = None
 
     async def _async_run_subproc(self):
+        """Async the run subproc."""
         self._subproc = await _create_subprocess_exec(
             _executable, "-c", self._subproc_code, stdin=_stdin, stdout=_PIPE
         )
@@ -90,6 +89,7 @@ print(input_str)
         await self._subproc.wait()
 
     def _take(self):
+        """Take the operation."""
         self._subproc = None
         _run(self._async_run_subproc())
 
@@ -193,15 +193,14 @@ class DotDict(dict):
         #   ... is private; or,
         #   ... is magic; or,
         #   ... has 4 trailing underscores
-        result = result or \
-            key[:1] == "_" or \
-            (len(key) >= 4 and key[:2] == "__" and key[-2:] == "__") or \
-            key[-4:] == "____"
+        result = (
+            result or key[:1] == "_" or (len(key) >= 4 and key[:2] == "__" and key[-2:] == "__") or key[-4:] == "____"
+        )
 
         return result
 
     def _mand_init(self, *args, **kwargs):
-        """Inits self with the given args and kwargs.
+        """Initialize the instance with the given arguments and keyword arguments.
 
         This is a mandatory method to call in the initialization process.
 
@@ -245,7 +244,7 @@ class DotDict(dict):
         # end for
 
     def _empty_init(self):
-        """Inits self."""
+        """Initialize the instance."""
         super().__init__()
         self._mand_init()
 
@@ -277,7 +276,7 @@ class DotDict(dict):
         self._mand_init()
 
     def _dot_dict_init(self, *args, **kwargs):
-        """Inits self with the given args and kwargs.
+        """Initialize the instance with the given arguments and keyword arguments.
 
         Args:
             *args: the variable arguments
@@ -289,7 +288,7 @@ class DotDict(dict):
     # Magic functions
 
     def __init__(self, *args, **kwargs):
-        """Inits self with the given args and kwargs.
+        """Initialize the instance with the given arguments and keyword arguments.
 
         Compatible with the following dict initialization methods:
             dict(); and,

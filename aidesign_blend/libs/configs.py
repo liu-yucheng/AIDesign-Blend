@@ -1,14 +1,11 @@
 """Configurations."""
 
-# Copyright 2022-2023 Yucheng Liu. GNU GPL3 license.
-# GNU GPL3 license copy: https://www.gnu.org/licenses/gpl-3.0.txt
-# First added by username: liu-yucheng
-# Last updated by username: liu-yucheng
+# Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
+# AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 from os import path as ospath
 
-from aidesign_blend.libs import defaults
-from aidesign_blend.libs import utils
+from aidesign_blend.libs import defaults, utils
 
 _join = ospath.join
 _load_json = utils.load_json
@@ -110,6 +107,7 @@ class BlendersConfig(Config):
 
     @classmethod
     def _verify_int_nonable(cls, from_dict, key):
+        """Verify the integer nonable."""
         val = from_dict[key]
 
         if val is not None:
@@ -119,12 +117,14 @@ class BlendersConfig(Config):
 
     @classmethod
     def _verify_bool(cls, from_dict, key):
+        """Verify the bool."""
         val = from_dict[key]
         val = bool(val)
         from_dict[key] = val
 
     @classmethod
     def _verify_int_ge_2_even(cls, from_dict, key):
+        """Verify the integer greater than or equal to 2 even."""
         val = from_dict[key]
         val = int(val)
 
@@ -141,6 +141,7 @@ class BlendersConfig(Config):
 
     @classmethod
     def _verify_int_ge_2(cls, from_dict, key):
+        """Verify the integer greater than or equal to 2."""
         val = from_dict[key]
         val = int(val)
 
@@ -154,6 +155,7 @@ class BlendersConfig(Config):
 
     @classmethod
     def _verify_int_ge_0(cls, from_dict, key):
+        """Verify the integer greater than or equal to 0."""
         val = from_dict[key]
         val = int(val)
 
@@ -164,6 +166,7 @@ class BlendersConfig(Config):
 
     @classmethod
     def _verify_int_ge_0_le_255(cls, from_dict, key):
+        """Verify the integer greater than or equal to 0 less than or equal to 255."""
         val = from_dict[key]
         val = int(val)
 
@@ -177,12 +180,14 @@ class BlendersConfig(Config):
 
     @classmethod
     def _verify_float_list(cls, from_dict, key):
+        """Verify the float list."""
         val = from_dict[key]
         val = [float(elem) for elem in val]
         from_dict[key] = val
 
     @classmethod
     def verify(cls, from_dict):
+        """Verify the operation."""
         from_dict: dict = from_dict
         from_dict = super().verify(from_dict)
 

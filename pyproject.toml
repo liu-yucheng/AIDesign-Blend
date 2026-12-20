@@ -1,6 +1,6 @@
 [project]
 name = "aidesign-blend"
-version = "2.0.0"
+version = "2.0.1"
 description = "AIDesign image fragments blending application."
 readme = "README.md"
 requires-python = ">=3.12"

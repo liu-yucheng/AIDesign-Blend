@@ -1,4 +1,4 @@
-""" "blend reset" command executable."""
+""" "aid-post info" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -6,31 +6,38 @@
 import copy
 import sys
 
-from aidesign_blend.libs import defaults, utils
+from aid_post.libs import pack_info
 
 # Aliases
 
 _argv = sys.argv
 _deepcopy = copy.deepcopy
 _exit = sys.exit
-_load_json = utils.load_json
-_save_json = utils.save_json
 _stderr = sys.stderr
 
 # -
 
-brief_usage = "blend reset"
+brief_usage = "aid-post info"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: gan help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 # Nominal info strings
 
-info = "Completed resetting the app data at: {}"
+info = rf"""
+
+AIDesign-Post-Modeling package info:
+    Package name:   {pack_info.pack_name}
+    Version:        {pack_info.ver}
+    Author:         {pack_info.author}
+    Copyright:      {pack_info.cr}
+    Description:    {pack_info.desc}
+
+""".strip()
 """Primary info to display."""
 
-# -
+# End of nominal info strings
 # Error info strings
 
 too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 0 arguments; Gets {{}} arguments\n{usage}')
@@ -50,18 +57,11 @@ def run():
     assert argv_copy_length >= 0
 
     if argv_copy_length == 0:
-        # Reset blend start status
-        blend_start_status = _load_json(defaults.blend_start_status_loc)
-        blend_start_status["frags_path"] = None
-        blend_start_status["project_path"] = None
-        _save_json(blend_start_status, defaults.blend_start_status_loc)
-
-        print(info.format(defaults.app_data_path))
+        print(info)
         _exit(0)
     else:  # elif argv_copy_length > 0:
         print(too_many_args_info.format(argv_copy_length), file=_stderr)
         _exit(1)
-    # end if
 
 
 def main():

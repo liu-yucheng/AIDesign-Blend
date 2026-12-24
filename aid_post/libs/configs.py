@@ -5,7 +5,7 @@
 
 from os import path as ospath
 
-from aidesign_blend.libs import defaults, utils
+from aid_post.libs import defaults, utils
 
 _join = ospath.join
 _load_json = utils.load_json

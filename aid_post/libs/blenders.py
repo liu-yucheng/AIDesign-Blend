@@ -13,7 +13,7 @@ from os import path as ospath
 import numpy
 from PIL import Image as pil_image
 
-from aidesign_blend.libs import configs, contexts, defaults, grads, utils
+from aid_post.libs import configs, contexts, defaults, grads, utils
 
 # Aliases
 

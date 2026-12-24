@@ -1,40 +1,40 @@
-""" "blend create" command executable."""
+""" "aid-post frags" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import pathlib
-import shutil
 import sys
 from os import path as ospath
 
-from aidesign_blend.libs import defaults
+from aid_post.libs import defaults, utils
 
 # Aliases
 
 _argv = sys.argv
-_copytree = shutil.copytree
 _deepcopy = copy.deepcopy
 _exists = ospath.exists
 _exit = sys.exit
 _isabs = ospath.isabs
 _isdir = ospath.isdir
 _join = ospath.join
+_load_json = utils.load_json
 _Path = pathlib.Path
+_save_json = utils.save_json
 _stderr = sys.stderr
 
 # -
 
-brief_usage = "blend create <path-to-project>"
+brief_usage = "aid-post frags <path-to-frags>"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: blend help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 # Nominal info strings
 
-info = "Created a blend project at {}"
+info = str('Selected the frags at: {}\nApplied the selection to "aid-post start"')
 """Primary info to display."""
 
 # -
@@ -46,15 +46,17 @@ too_few_args_info = str(f'"{brief_usage}" gets too few arguments\nExpects 1 argu
 too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 1 arguments; Gets {{}} arguments\n{usage}')
 """Info to display when getting too many arguments."""
 
-proj_exists_info = str(
-    f'"{brief_usage}" finds that the project already exists\nPlease check the project at: {{}}\n{usage}'
+frags_do_not_exist_info = str(
+    f'"{brief_usage}" cannot find the frags\nPlease check if the frags are present at: {{}}\n{usage}'
 )
-"""Info to display when the project to create already exists."""
+"""Info to display when the selected frags do not exist."""
 
-proj_is_not_dir_info = str(
-    f'"{brief_usage}" finds that the project exists but not as a directory\nPlease check the project at: {{}}\n{usage}'
+frags_are_not_dir_info = str(
+    f'"{brief_usage}" finds that the frags are not a directory\n'
+    f"Please check if the frags appear as a directory at: {{}}\n"
+    f"{usage}"
 )
-"""Info to display when the project exists but not as a directory."""
+"""Info to display when the selected frags are not a directory."""
 
 # End of error info strings
 
@@ -72,31 +74,26 @@ def run():
         _exit(1)
     elif argv_copy_length == 1:
         assert argv_copy is not None
-        path_to_proj = str(argv_copy.pop(0))
+        path_to_frags = str(argv_copy.pop(0))
 
-        if not _isabs(path_to_proj):
-            path_to_proj = _join(".", path_to_proj)
+        if not _isabs(path_to_frags):
+            path_to_frags = _join(".", path_to_frags)
 
-        proj_exists = _exists(path_to_proj)
-        proj_is_dir = _isdir(path_to_proj)
+        path_to_frags = str(_Path(path_to_frags).resolve())
 
-        if proj_exists and proj_is_dir:
-            path_to_proj = _Path(path_to_proj).resolve()
-            path_to_proj = str(path_to_proj)
-            print(proj_exists_info.format(path_to_proj), file=_stderr)
+        if not _exists(path_to_frags):
+            print(frags_do_not_exist_info.format(path_to_frags), file=_stderr)
             _exit(1)
 
-        if proj_exists and (not proj_is_dir):
-            path_to_proj = _Path(path_to_proj).resolve()
-            path_to_proj = str(path_to_proj)
-            print(proj_is_not_dir_info.format(path_to_proj), file=_stderr)
+        if not _isdir(path_to_frags):
+            print(frags_are_not_dir_info.format(path_to_frags), file=_stderr)
             _exit(1)
 
-        _copytree(defaults.default_blend_project_path, path_to_proj)
-        path_to_proj = _Path(path_to_proj).resolve()
-        path_to_proj = str(path_to_proj)
+        blend_start_status = _load_json(defaults.blend_start_status_loc)
+        blend_start_status["frags_path"] = path_to_frags
+        _save_json(blend_start_status, defaults.blend_start_status_loc)
 
-        print(info.format(path_to_proj))
+        print(info.format(path_to_frags))
         _exit(0)
     else:  # elif argv_copy_length > 1:
         print(too_many_args_info.format(argv_copy_length), file=_stderr)

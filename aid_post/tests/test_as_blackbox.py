@@ -38,12 +38,12 @@ _timeout = float(30)
 
 _tests_path = str(_Path(__file__).parent)
 _repo_path = str(_Path(_tests_path).parent.parent)
-_test_data_path = _join(_repo_path, ".aidesign_blend_test_data")
+_test_data_path = _join(_repo_path, ".aid_post_test_data")
 
-_default_configs_path = _join(_repo_path, "aidesign_blend_default_configs")
+_default_configs_path = _join(_repo_path, "aid_post_default_configs")
 _default_test_data_path = _join(_default_configs_path, "test_data")
 
-_app_data_path = _join(_repo_path, ".aidesign_blend_app_data")
+_app_data_path = _join(_repo_path, ".aid_post_appdata")
 
 _log_loc = _join(_test_data_path, "log.txt")
 _proj_path = _join(_test_data_path, "test_project")
@@ -278,12 +278,12 @@ class _TestSimpleCmd(_TestCmd):
 
 
 class TestBlend(_TestSimpleCmd):
-    """Tests for the "blend" command."""
+    """Tests for the "aid-post" command."""
 
     def test_norm(self):
         """Tests the normal use case."""
         method_name = self.test_norm.__name__
-        cmd = "blend"
+        cmd = "aid-post"
         instr = ""
         self._log_method_start(method_name)
         self._test_cmd_norm(cmd, instr)
@@ -291,12 +291,12 @@ class TestBlend(_TestSimpleCmd):
 
 
 class TestBlendHelp(_TestSimpleCmd):
-    """Tests for the "blend help" command."""
+    """Tests for the "aid-post help" command."""
 
     def test_norm(self):
         """Tests the normal use case."""
         method_name = self.test_norm.__name__
-        cmd = "blend help"
+        cmd = "aid-post help"
         instr = ""
         self._log_method_start(method_name)
         self._test_cmd_norm(cmd, instr)
@@ -304,12 +304,12 @@ class TestBlendHelp(_TestSimpleCmd):
 
 
 class TestBlendStatus(_TestSimpleCmd):
-    """Tests for the "blend status" command."""
+    """Tests for the "aid-post status" command."""
 
     def test_norm(self):
         """Tests the normal use case."""
         method_name = self.test_norm.__name__
-        cmd = "blend status"
+        cmd = "aid-post status"
         instr = ""
         self._log_method_start(method_name)
         self._test_cmd_norm(cmd, instr)
@@ -317,7 +317,7 @@ class TestBlendStatus(_TestSimpleCmd):
 
 
 class TestBlendReset(_TestSimpleCmd):
-    """Tests for the "blend reset" command."""
+    """Tests for the "aid-post reset" command."""
 
     def setUp(self):
         """Sets up before the tests."""
@@ -332,7 +332,7 @@ class TestBlendReset(_TestSimpleCmd):
     def test_norm(self):
         """Tests the normal use case."""
         method_name = self.test_norm.__name__
-        cmd = "blend reset"
+        cmd = "aid-post reset"
         instr = ""
         self._log_method_start(method_name)
         self._test_cmd_norm(cmd, instr)
@@ -340,12 +340,12 @@ class TestBlendReset(_TestSimpleCmd):
 
 
 class TestBlendInfo(_TestSimpleCmd):
-    """Tests for the "blend info" command."""
+    """Tests for the "aid-post info" command."""
 
     def test_norm(self):
         """Tests the normal use case."""
         method_name = self.test_norm.__name__
-        cmd = "blend info"
+        cmd = "aid-post info"
         instr = ""
         self._log_method_start(method_name)
         self._test_cmd_norm(cmd, instr)
@@ -353,7 +353,7 @@ class TestBlendInfo(_TestSimpleCmd):
 
 
 class TestBlendCreate(_TestCmd):
-    """Tests for the "blend create" command."""
+    """Tests for the "aid-post create" command."""
 
     def setUp(self):
         """Sets up before the tests."""
@@ -370,7 +370,7 @@ class TestBlendCreate(_TestCmd):
         method_name = self.test_norm.__name__
         self._log_method_start(method_name)
 
-        cmd = "blend create {}".format(_proj_path)
+        cmd = "aid-post create {}".format(_proj_path)
         instr = ""
         thread = _FuncThread(target=_run_cmd, args=[cmd, instr])
         thread.start()
@@ -408,7 +408,7 @@ class TestBlendCreate(_TestCmd):
 
 
 class TestBlendProject(_TestCmd):
-    """Tests for the "blend project" command."""
+    """Tests for the "aid-post project" command."""
 
     def setUp(self):
         """Sets up before the tests."""
@@ -428,7 +428,7 @@ class TestBlendProject(_TestCmd):
         method_name = self.test_norm.__name__
         self._log_method_start(method_name)
 
-        cmd = "blend project {}".format(_proj_path)
+        cmd = "aid-post project {}".format(_proj_path)
         instr = ""
         thread = _FuncThread(target=_run_cmd, args=[cmd, instr])
         thread.start()
@@ -458,7 +458,7 @@ class TestBlendProject(_TestCmd):
 
 
 class TestBlendFrags(_TestCmd):
-    """Tests for the "blend frags" command."""
+    """Tests for the "aid-post frags" command."""
 
     def setUp(self):
         """Sets up before the tests."""
@@ -478,7 +478,7 @@ class TestBlendFrags(_TestCmd):
         method_name = self.test_norm.__name__
         self._log_method_start(method_name)
 
-        cmd = "blend frags {}".format(_frags_path)
+        cmd = "aid-post frags {}".format(_frags_path)
         instr = ""
         thread = _FuncThread(target=_run_cmd, args=[cmd, instr])
         thread.start()
@@ -508,7 +508,7 @@ class TestBlendFrags(_TestCmd):
 
 
 class TestBlendStart(_TestCmd):
-    """Tests for the "blend start" command."""
+    """Tests for the "aid-post start" command."""
 
     def setUp(self):
         """Sets up before the tests."""
@@ -538,7 +538,7 @@ class TestBlendStart(_TestCmd):
         method_name = self.test_norm.__name__
         self._log_method_start(method_name)
 
-        cmd = "blend start"
+        cmd = "aid-post start"
         instr = "\n"
         thread = _FuncThread(target=_run_cmd, args=[cmd, instr])
         thread.start()

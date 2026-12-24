@@ -1,4 +1,4 @@
-""" "blend status" command executable."""
+""" "aid-post status" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -8,7 +8,7 @@ import shutil
 import sys
 from os import path as ospath
 
-from aidesign_blend.libs import defaults, utils
+from aid_post.libs import defaults, utils
 
 # Aliases
 
@@ -21,15 +21,15 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "blend status"
+brief_usage = "aid-post status"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: blend help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 # Nominal info strings
 
-info = str('App data is at: {}\n"blend start" status:\n{}')
+info = str('App data is at: {}\n"aid-post start" status:\n{}')
 """Primary info to display."""
 
 # -

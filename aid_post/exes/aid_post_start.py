@@ -1,4 +1,4 @@
-""" "blend start" command executable."""
+""" "aid-post start" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -10,7 +10,7 @@ import traceback
 import typing
 from os import path as ospath
 
-from aidesign_blend.libs import blenders, defaults, utils
+from aid_post.libs import blenders, defaults, utils
 
 # Aliases
 
@@ -31,10 +31,10 @@ _TimedInput = utils.TimedInput
 
 # -
 
-brief_usage = "blend start"
+brief_usage = "aid-post start"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: gan help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 timeout = float(30)
@@ -70,14 +70,14 @@ too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 0 ar
 
 none_frags_info = str(
     f'"{brief_usage}" finds that the frags_path selection is None\n'
-    f'Please select the frags with the "blend frags <path-to-frags>" command\n'
+    f'Please select the frags with the "aid-post frags <path-to-frags>" command\n'
     f"{usage}"
 )
 """Info to display when the frags selection is None."""
 
 none_proj_info = str(
     f'"{brief_usage}" finds that the project_path selection is None\n'
-    f'Please select a project with the "blend project <path-to-project>" command\n'
+    f'Please select a project with the "aid-post project <path-to-project>" command\n'
     f"{usage}"
 )
 """Info to display when the project selection is None."""
@@ -88,15 +88,17 @@ stopped_session_info = str("---- The above has been logged to: {} ----\nStopped 
 # End of error info strings
 # Session info strings
 
-session_header_info = str("AIDesign-Blend session\nProject path: {}\nFrags path: {}\n-")
+session_header_info = str("AIDesign-Post-Modeling session\nProject path: {}\nFrags path: {}\n-")
 """Session header info."""
 
 session_stop_trailer_info = str(
-    "-\nExecution stopped after: {} (days, hours: minutes: seconds)\nEnd of AIDesign-Blend session (stopped)"
+    "-\nExecution stopped after: {} (days, hours: minutes: seconds)\nEnd of AIDesign-Post-Modeling session (stopped)"
 )
 """Session trailer info to display after execution stops."""
 
-session_comp_trailer_info = str("-\nExecution time: {} (days, hours: minutes: seconds)\nEnd of AIDesign-Blend session")
+session_comp_trailer_info = str(
+    "-\nExecution time: {} (days, hours: minutes: seconds)\nEnd of AIDesign-Post-Modeling session"
+)
 """Session trailer info to display after execution completes."""
 
 # -

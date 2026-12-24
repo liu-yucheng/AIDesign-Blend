@@ -1,40 +1,40 @@
-""" "blend project" command executable."""
+""" "aid-post create" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
 import pathlib
+import shutil
 import sys
 from os import path as ospath
 
-from aidesign_blend.libs import defaults, utils
+from aid_post.libs import defaults
 
 # Aliases
 
 _argv = sys.argv
+_copytree = shutil.copytree
 _deepcopy = copy.deepcopy
 _exists = ospath.exists
 _exit = sys.exit
 _isabs = ospath.isabs
 _isdir = ospath.isdir
 _join = ospath.join
-_load_json = utils.load_json
 _Path = pathlib.Path
-_save_json = utils.save_json
 _stderr = sys.stderr
 
 # -
 
-brief_usage = "blend project <path-to-project>"
+brief_usage = "aid-post create <path-to-project>"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: blend help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 # Nominal info strings
 
-info = str('Selected the project at: {}\nApplied the selection to "blend start"')
+info = "Created a blend project at {}"
 """Primary info to display."""
 
 # -
@@ -46,17 +46,15 @@ too_few_args_info = str(f'"{brief_usage}" gets too few arguments\nExpects 1 argu
 too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 1 arguments; Gets {{}} arguments\n{usage}')
 """Info to display when getting too many arguments."""
 
-proj_does_not_exist_info = str(
-    f'"{brief_usage}" cannot find the project\nPlease check if the project is present at: {{}}\n{usage}'
+proj_exists_info = str(
+    f'"{brief_usage}" finds that the project already exists\nPlease check the project at: {{}}\n{usage}'
 )
-"""Info to display when the selected project does not exist."""
+"""Info to display when the project to create already exists."""
 
 proj_is_not_dir_info = str(
-    f'"{brief_usage}" finds that the project is not a directory\n'
-    f"Please check if the project appears as a directory at: {{}}\n"
-    f"{usage}"
+    f'"{brief_usage}" finds that the project exists but not as a directory\nPlease check the project at: {{}}\n{usage}'
 )
-"""Info to display when the selected project is not a directory."""
+"""Info to display when the project exists but not as a directory."""
 
 # End of error info strings
 
@@ -79,19 +77,24 @@ def run():
         if not _isabs(path_to_proj):
             path_to_proj = _join(".", path_to_proj)
 
-        path_to_proj = str(_Path(path_to_proj).resolve())
+        proj_exists = _exists(path_to_proj)
+        proj_is_dir = _isdir(path_to_proj)
 
-        if not _exists(path_to_proj):
-            print(proj_does_not_exist_info.format(path_to_proj), file=_stderr)
+        if proj_exists and proj_is_dir:
+            path_to_proj = _Path(path_to_proj).resolve()
+            path_to_proj = str(path_to_proj)
+            print(proj_exists_info.format(path_to_proj), file=_stderr)
             _exit(1)
 
-        if not _isdir(path_to_proj):
+        if proj_exists and (not proj_is_dir):
+            path_to_proj = _Path(path_to_proj).resolve()
+            path_to_proj = str(path_to_proj)
             print(proj_is_not_dir_info.format(path_to_proj), file=_stderr)
             _exit(1)
 
-        blend_start_status = _load_json(defaults.blend_start_status_loc)
-        blend_start_status["project_path"] = path_to_proj
-        _save_json(blend_start_status, defaults.blend_start_status_loc)
+        _copytree(defaults.default_blend_project_path, path_to_proj)
+        path_to_proj = _Path(path_to_proj).resolve()
+        path_to_proj = str(path_to_proj)
 
         print(info.format(path_to_proj))
         _exit(0)

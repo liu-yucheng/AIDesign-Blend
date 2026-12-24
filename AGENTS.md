@@ -99,20 +99,20 @@ A subagent that writes one of those languages follows that section of the guide.
 
 ## Repository conventions
 
-- This repository is the AIDesign-Blend application, which blends image fragments into images.
-- The Python package is `aidesign_blend`.
+- This repository is the AIDesign-Post-Modeling application, which blends image fragments into images.
+- The Python package is `aid_post`.
   It has `exes/` for command executables and `libs/` for reusable libraries.
-- `aidesign_blend_default_configs/` holds the default project, fragments, app data, and test data.
+- `aid_post_default_configs/` holds the default project, fragments, app data, and test data.
 - Manage Python 3.12 dependencies with `uv`.
   Use `uv sync` to create `.venv` and install the package in editable mode.
   Use `uv lock` after a dependency change.
-- Run a command with `uv run blend <command> ...`.
+- Run a command with `uv run aid-post <command> ...`.
   The commands are `help`, `info`, `create`, `status`, `project`, `frags`, `start`, and `reset`.
 - Run the test suite with `uv run pytest`.
   Run the formatting and lint checks with `uv run ruff format .` and `uv run ruff check .`.
 - `docs/` holds the generated project documentation.
 - Do not commit `.venv`.
-  Do not commit the `.aidesign_blend_app_data/` or `.aidesign_blend_test_data/` folders.
+  Do not commit the `.aid_post_appdata/` or `.aid_post_test_data/` folders.
 - `AGENTS.md`, `CLAUDE.md`, and `__styles__/` are tracked in Git.
 - Use `gbu` for the release workflow when the task asks for a release.
 - Never report a result that the output files do not support.
@@ -134,6 +134,6 @@ Do not expand them in every sentence.
 
 1. Run `uv run ruff check .` and fix each failure.
 2. Run `uv run pytest` when the task changes code, configuration, or behavior.
-3. Verify that `uv run blend help` completes.
+3. Verify that `uv run aid-post help` completes.
 4. Fix each failure.
 5. Do not hide a failure in a comment.

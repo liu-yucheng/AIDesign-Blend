@@ -14,7 +14,7 @@ _metadata = metadata.metadata
 
 # -
 
-pack_name = "aidesign-blend"
+pack_name = "aid-post"
 """Package name."""
 ver = "<unknown version>"
 """Version."""

@@ -1,65 +1,36 @@
-""" "blend help" command executable."""
+""" "aid-post reset" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 
 import copy
-import pydoc
 import sys
+
+from aid_post.libs import defaults, utils
 
 # Aliases
 
 _argv = sys.argv
 _deepcopy = copy.deepcopy
 _exit = sys.exit
-_pager = pydoc.pager
+_load_json = utils.load_json
+_save_json = utils.save_json
 _stderr = sys.stderr
 
 # -
 
-brief_usage = "blend help"
+brief_usage = "aid-post reset"
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: blend help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 # Nominal info strings
 
-info = r"""
-
-Usage: blend <command> ...
-==== Commands ====
-help:
-    When:   You need help info. For example, now.
-    How-to: blend help
-info:
-    When:   You need package info.
-    How-to: blend info
-create:
-    When:   You create a new blend project with the defaults.
-    How-to: blend create <path-to-project>
-status:
-    When:   You check the application status.
-    How-to: blend status
-project:
-    When:   You select the blend project for the next session.
-    How-to: blend project <path-to-project>
-frags:
-    When:   You select the folder of fragments for the next session.
-    How-to: blend frags <path-to-frags>
-start:
-    When:   You start a session.
-    How-to: blend start
-    Notes:  You will be prompted with the command status. You need to confirm to continue.
-reset:
-    When:   You want to reset the app data.
-    How-to: blend reset
-    Notes:  You will lose the current app data after the reset.
-
-""".strip()
+info = "Completed resetting the app data at: {}"
 """Primary info to display."""
 
-# End of nominal info strings
+# -
 # Error info strings
 
 too_many_args_info = str(f'"{brief_usage}" gets too many arguments\nExpects 0 arguments; Gets {{}} arguments\n{usage}')
@@ -79,11 +50,18 @@ def run():
     assert argv_copy_length >= 0
 
     if argv_copy_length == 0:
-        _pager(info)
+        # Reset blend start status
+        blend_start_status = _load_json(defaults.blend_start_status_loc)
+        blend_start_status["frags_path"] = None
+        blend_start_status["project_path"] = None
+        _save_json(blend_start_status, defaults.blend_start_status_loc)
+
+        print(info.format(defaults.app_data_path))
         _exit(0)
     else:  # elif argv_copy_length > 0:
         print(too_many_args_info.format(argv_copy_length), file=_stderr)
         _exit(1)
+    # end if
 
 
 def main():

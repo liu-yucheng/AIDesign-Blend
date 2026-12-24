@@ -1,20 +1,20 @@
-# AIDesign-Blend User Guide
+# AIDesign-Post-Modeling User Guide
 
 # Installation
 
-AIDesign-Blend uses `uv` and Python 3.12.
+AIDesign-Post-Modeling uses `uv` and Python 3.12.
 
 1. Open a command line window in the repository root.
 2. Run `uv sync`.
-   This command creates `.venv`, installs `aidesign_blend` in editable mode, and installs the dependencies.
-3. Run `uv run blend help` to verify the command installation.
+   This command creates `.venv`, installs `aid_post` in editable mode, and installs the dependencies.
+3. Run `uv run aid-post help` to verify the command installation.
 
 # Commands
 
-All commands run through the `blend` console script.
+All commands run through the `aid-post` console script.
 
 ```text
-uv run blend <command> ...
+uv run aid-post <command> ...
 ```
 
 - `help` prints the command help page.
@@ -31,11 +31,11 @@ Press Enter to accept the default answer.
 
 # Session Workflow
 
-1. Run `uv run blend create <path-to-project>` to create a blend project.
-2. Run `uv run blend frags <path-to-frags>` to select the fragment folder.
-3. Run `uv run blend project <path-to-project>` to select the blend project.
+1. Run `uv run aid-post create <path-to-project>` to create a blend project.
+2. Run `uv run aid-post frags <path-to-frags>` to select the fragment folder.
+3. Run `uv run aid-post project <path-to-project>` to select the blend project.
 4. Edit `blenders_config.json` in the project folder if needed.
-5. Run `uv run blend start` to produce the blended images.
+5. Run `uv run aid-post start` to produce the blended images.
 
 # Blenders Configuration
 

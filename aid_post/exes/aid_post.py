@@ -1,4 +1,4 @@
-""" "blend" command executable."""
+""" "aid-post" command executable."""
 
 # Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 # AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
@@ -6,7 +6,7 @@
 import copy
 import sys
 
-from aidesign_blend.libs import pack_info
+from aid_post.libs import pack_info
 
 # Aliases
 
@@ -17,15 +17,15 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "blend <command> ..."
+brief_usage = "aid-post <command> ..."
 """Brief usage."""
 
-usage = str(f"Usage: {brief_usage}\nHelp: blend help")
+usage = str(f"Usage: {brief_usage}\nHelp: aid-post help")
 """Usage."""
 
 # Nominal info strings
 
-info = str(f"AIDesign-Blend (aidesign-blend) {pack_info.ver}\n{usage}")
+info = str(f"AIDesign-Post-Modeling (aid-post) {pack_info.ver}\n{usage}")
 """Primary info to display."""
 
 # -
@@ -59,45 +59,45 @@ def _run_command():
         print(unknown_arg_info.format(command), file=_stderr)
         _exit(1)
     elif command == "create":
-        from aidesign_blend.exes import blend_create
+        from aid_post.exes import aid_post_create
 
-        blend_create.argv_copy = argv_copy
-        blend_create.run()
+        aid_post_create.argv_copy = argv_copy
+        aid_post_create.run()
     elif command == "status":
-        from aidesign_blend.exes import blend_status
+        from aid_post.exes import aid_post_status
 
-        blend_status.argv_copy = argv_copy
-        blend_status.run()
+        aid_post_status.argv_copy = argv_copy
+        aid_post_status.run()
     elif command == "help":
-        from aidesign_blend.exes import blend_help
+        from aid_post.exes import aid_post_help
 
-        blend_help.argv_copy = argv_copy
-        blend_help.run()
+        aid_post_help.argv_copy = argv_copy
+        aid_post_help.run()
     elif command == "project":
-        from aidesign_blend.exes import blend_project
+        from aid_post.exes import aid_post_project
 
-        blend_project.argv_copy = argv_copy
-        blend_project.run()
+        aid_post_project.argv_copy = argv_copy
+        aid_post_project.run()
     elif command == "frags":
-        from aidesign_blend.exes import blend_frags
+        from aid_post.exes import aid_post_frags
 
-        blend_frags.argv_copy = argv_copy
-        blend_frags.run()
+        aid_post_frags.argv_copy = argv_copy
+        aid_post_frags.run()
     elif command == "reset":
-        from aidesign_blend.exes import blend_reset
+        from aid_post.exes import aid_post_reset
 
-        blend_reset.argv_copy = argv_copy
-        blend_reset.run()
+        aid_post_reset.argv_copy = argv_copy
+        aid_post_reset.run()
     elif command == "start":
-        from aidesign_blend.exes import blend_start
+        from aid_post.exes import aid_post_start
 
-        blend_start.argv_copy = argv_copy
-        blend_start.run()
+        aid_post_start.argv_copy = argv_copy
+        aid_post_start.run()
     elif command == "info":
-        from aidesign_blend.exes import blend_info
+        from aid_post.exes import aid_post_info
 
-        blend_info.argv_copy = argv_copy
-        blend_info.run()
+        aid_post_info.argv_copy = argv_copy
+        aid_post_info.run()
     else:  # elif command is AnyOther:
         print(unknown_cmd_info.format(command), file=_stderr)
         _exit(1)

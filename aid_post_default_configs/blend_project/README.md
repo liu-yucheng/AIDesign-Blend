@@ -3,9 +3,9 @@ Copyright 2022-2026 Yucheng Liu. Under the AGPL 3.0 License.
 AGPL 3.0 License: https://www.gnu.org/licenses/agpl-3.0.txt .
 --->
 
-# AIDesign-Blend Project Folder
+# AIDesign-Post-Modeling Project Folder
 
-A folder that holds the subfolders and files that an AIDesign-Blend project needs.
+A folder that holds the subfolders and files that an AIDesign-Post-Modeling project needs.
 
 # Documentation Files
 
@@ -63,19 +63,19 @@ Texts and images.
 
 ## `Blended-From-<source>-Time-<time>.jpg`
 
-**Note:** Not present until an AIDesign-Blend blending session completes.
+**Note:** Not present until an AIDesign-Post-Modeling blending session completes.
 
 Blended images.
 
 ## `Frags-From-<source>-Time-<time>.jpg`
 
-**Note:** Not present until an AIDesign-Blend blending session with the configuration item `frags_grid.save = true`
-completes.
+**Note:** Not present until an AIDesign-Post-Modeling blending session with the configuration item
+`frags_grid.save = true` completes.
 
 Grids of fragments.
 
 ## `log.txt`
 
-**Note:** Not present until an AIDesign-Blend blending session completes.
+**Note:** Not present until an AIDesign-Post-Modeling blending session completes.
 
 Log.

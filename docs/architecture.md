@@ -1,20 +1,20 @@
-# AIDesign-Blend Architecture
+# AIDesign-Post-Modeling Architecture
 
 # Package Layout
 
 ```text
-aidesign_blend/
+aid_post/
   __init__.py
   exes/
-    blend.py
-    blend_create.py
-    blend_frags.py
-    blend_help.py
-    blend_info.py
-    blend_project.py
-    blend_reset.py
-    blend_start.py
-    blend_status.py
+    aid_post.py
+    aid_post_create.py
+    aid_post_frags.py
+    aid_post_help.py
+    aid_post_info.py
+    aid_post_project.py
+    aid_post_reset.py
+    aid_post_start.py
+    aid_post_status.py
   libs/
     blenders.py
     configs.py
@@ -25,7 +25,7 @@ aidesign_blend/
     utils.py
   tests/
     test_as_blackbox.py
-aidesign_blend_default_configs/
+aid_post_default_configs/
   app_data/
   blend_project/
   default_frags/
@@ -35,34 +35,34 @@ docs/
 
 # Command Layer
 
-`aidesign_blend/exes/blend.py` is the main command entry point.
-It reads the first argument and dispatches to one command executable in `aidesign_blend/exes/`.
+`aid_post/exes/aid_post.py` is the main command entry point.
+It reads the first argument and dispatches to one command executable in `aid_post/exes/`.
 
-The command executables read and write the app data in `.aidesign_blend_app_data/`.
-The default app data file is in `aidesign_blend_default_configs/app_data/`.
+The command executables read and write the app data in `.aid_post_appdata/`.
+The default app data file is in `aid_post_default_configs/app_data/`.
 
 # Library Layer
 
-`aidesign_blend/libs/blenders.py` defines the `Blender` class.
+`aid_post/libs/blenders.py` defines the `Blender` class.
 The class reads the project configuration, prepares the fragments, allocates the canvas matrices, blends the fragment
 blocks, and saves the output images.
 
-`aidesign_blend/libs/configs.py` defines the `Config` base class and the `BlendersConfig` class.
+`aid_post/libs/configs.py` defines the `Config` base class and the `BlendersConfig` class.
 `BlendersConfig.verify` clamps and converts the configuration values to valid types and ranges.
 
-`aidesign_blend/libs/grads.py` defines the gradient functions:
+`aid_post/libs/grads.py` defines the gradient functions:
 
 - `GradFunc` is the base class with a linear unity default.
 - `LU` is the linear unity gradient function.
 - `Poly1V` is a one-variable polynomial gradient function.
 
-`aidesign_blend/libs/contexts.py` defines `BlenderContext` and the context data objects.
+`aid_post/libs/contexts.py` defines `BlenderContext` and the context data objects.
 
-`aidesign_blend/libs/defaults.py` defines the default folder paths and config file names.
+`aid_post/libs/defaults.py` defines the default folder paths and config file names.
 
-`aidesign_blend/libs/pack_info.py` reads the package metadata at runtime.
+`aid_post/libs/pack_info.py` reads the package metadata at runtime.
 
-`aidesign_blend/libs/utils.py` provides JSON input and output helpers, the dot-access dictionary, logging helpers,
+`aid_post/libs/utils.py` provides JSON input and output helpers, the dot-access dictionary, logging helpers,
 clamping helpers, random boolean generation, and timed input.
 
 # Blending Pipeline

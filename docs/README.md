@@ -1,6 +1,6 @@
-# AIDesign-Blend Documentation
+# AIDesign-Post-Modeling Documentation
 
-AIDesign-Blend is a Python application that arranges and blends image fragments into blended images.
+AIDesign-Post-Modeling is a Python application that arranges and blends image fragments into blended images.
 
 # Documents
 
@@ -12,14 +12,14 @@ AIDesign-Blend is a Python application that arranges and blends image fragments 
 
 Run `uv sync` in the repository root to create `.venv` and install the application.
 
-Run `uv run blend help` to see the commands.
+Run `uv run aid-post help` to see the commands.
 
 Run `uv run pytest` to run the test suite.
 
 # Key Facts
 
-- The package name is `aidesign_blend`.
-- The command name is `blend`.
+- The package name is `aid_post`.
+- The command name is `aid-post`.
 - The Python requirement is 3.12 or newer.
 - The application depends on NumPy and Pillow.
 - The project metadata is in `pyproject.toml`.

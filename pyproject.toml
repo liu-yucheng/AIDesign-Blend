@@ -1,6 +1,6 @@
 [project]
 name = "aid-post"
-version = "3.0.0"
+version = "3.1.0"
 description = "AIDesign post-modeling application."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-aid-post = "aid_post.exes.aid_post:main"
+aid-post = "aid_post.exes:main"
 
 [dependency-groups]
 dev = [

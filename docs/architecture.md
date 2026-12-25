@@ -6,15 +6,15 @@
 aid_post/
   __init__.py
   exes/
-    aid_post.py
-    aid_post_create.py
-    aid_post_frags.py
-    aid_post_help.py
-    aid_post_info.py
-    aid_post_project.py
-    aid_post_reset.py
-    aid_post_start.py
-    aid_post_status.py
+    __init__.py
+    create.py
+    frags.py
+    help.py
+    info.py
+    project.py
+    reset.py
+    start.py
+    status.py
   libs/
     blenders.py
     configs.py
@@ -35,7 +35,7 @@ docs/
 
 # Command Layer
 
-`aid_post/exes/aid_post.py` is the main command entry point.
+`aid_post/exes/__init__.py` is the main command entry point.
 It reads the first argument and dispatches to one command executable in `aid_post/exes/`.
 
 The command executables read and write the app data in `.aid_post_appdata/`.
